@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Countdown</title>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: rgba(255, 255, 255, 0.06);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.55);
+        --accent: #7dd3fc;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+        background: radial-gradient(1200px 700px at 50% 25%, rgba(125, 211, 252, 0.10), transparent 55%),
+                    radial-gradient(900px 600px at 20% 80%, rgba(167, 139, 250, 0.10), transparent 60%),
+                    var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      .wrap {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(520px, 100%);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+        border-radius: 20px;
+        padding: 28px 26px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+      }
+
+      .label {
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+
+      .num {
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(72px, 10vw, 120px);
+        line-height: 1;
+        margin: 0;
+        text-shadow: 0 10px 35px rgba(0,0,0,0.55);
+      }
+
+      .hint {
+        margin: 14px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .btn {
+        margin-top: 18px;
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+        user-select: none;
+      }
+      .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.08); border-color: rgba(125,211,252,0.35); }
+      .btn:active { transform: translateY(0px); }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 6px rgba(125, 211, 252, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" role="group" aria-label="Countdown">
+        <p class="label">Countdown</p>
+        <h1 class="num" id="count">10</h1>
+        <p class="hint" id="status">Startet automatisch …</p>
+        <button class="btn" id="restart" type="button" aria-label="Neu starten">
+          <span class="dot" aria-hidden="true"></span>
+          Neu starten
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const countEl = document.getElementById('count');
+      const statusEl = document.getElementById('status');
+      const restartBtn = document.getElementById('restart');
+
+      let timer = null;
+
+      function startCountdown(from = 10) {
+        clearInterval(timer);
+        let n = from;
+        countEl.textContent = String(n);
+        statusEl.textContent = 'Läuft …';
+
+        timer = setInterval(() => {
+          n -= 1;
+          countEl.textContent = String(Math.max(n, 0));
+
+          if (n <= 0) {
+            clearInterval(timer);
+            statusEl.textContent = 'Fertig.';
+          }
+        }, 1000);
+      }
+
+      restartBtn.addEventListener('click', () => startCountdown(10));
+      startCountdown(10);
+    </script>
+  </body>
+</html>
